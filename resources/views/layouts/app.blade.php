@@ -12,6 +12,7 @@ use Carbon\Carbon;
         <meta name="csrf-token" content="{{ csrf_token() }}">
         <title>{{config('app.name', 'OzBays')}}</title>
         @include('partials.brand-head')
+        @stack('head')
 
         <!-- Bootstrap Content -->
         <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.1/dist/css/bootstrap.min.css">
@@ -122,6 +123,7 @@ use Carbon\Carbon;
               <div class="dropdown-menu" aria-labelledby="navbarDropdown">
                 @can('view data')
                   <a class="dropdown-item" href="{{route('dashboard.admin.airport.all')}}">View Airports</a>
+                  <a class="dropdown-item" href="{{route('dashboard.admin.aerodatabox-trial')}}">AeroDataBox Trial</a>
                 @endcan
                 <a class="dropdown-item" href="{{route('dashboard.admin.aircraft.all')}}">View Aircraft List</a>
                 @can('approve changes')

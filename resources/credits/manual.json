@@ -120,7 +120,7 @@
                     "license": "© OpenStreetMap contributors, ODbL",
                     "license_url": "https://www.openstreetmap.org/copyright",
                     "url": "https://www.openstreetmap.org",
-                    "usage": "Map data shown in the Mapbox map tiles"
+                    "usage": "Map data shown in the Mapbox map tiles, and the Sydney T2 map in the home page animation"
                 },
                 {
                     "name": "VATSIM",

@@ -1,5 +1,9 @@
 @extends('layouts.app')
 
+@push('head')
+    @include('partials.home-intro')
+@endpush
+
 @section('content')
 
 <div class="oz-hero">
