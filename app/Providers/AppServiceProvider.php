@@ -5,8 +5,10 @@ namespace App\Providers;
 use App\Models\User;
 use App\Services\OzSystems\MemberProvider;
 use App\Services\OzSystems\Members;
+use Illuminate\Foundation\Events\DiagnosingHealth;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Event;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\ServiceProvider;
 
@@ -25,6 +27,11 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
+        // /up, which the status page checks each minute, also fails when the database does
+        Event::listen(DiagnosingHealth::class, function () {
+            DB::select('select 1');
+        });
+
         // Accounts, and what they may do, come from OzSystems
         Auth::provider('ozsystems', fn () => new MemberProvider);
         // With an airport or application, can() is about its division. With nothing, it is whether they can anywhere.
