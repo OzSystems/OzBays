@@ -14,6 +14,7 @@ use App\Services\AirportFlightState;
 use App\Services\AirportLocations;
 use App\Services\ErrorReporter;
 use App\Services\VATSIMClient;
+use App\Services\VatsimFeed;
 use Carbon\Carbon;
 use Exception;
 use Illuminate\Contracts\Queue\ShouldQueue;
@@ -451,6 +452,8 @@ class FlightData implements ShouldQueue
             $airport->stats_controller_positions = $this->controllerPositionBadges($stats[$airport->icao]['positions']);
             $airport->save();
         }
+
+        VatsimFeed::used();
 
         // dd($offlineFlights);
         // dd($)
